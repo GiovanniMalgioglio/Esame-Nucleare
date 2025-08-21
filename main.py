@@ -77,8 +77,8 @@ def main():
     print(rs.find_inconsistency("Uranium-235", {"Auxiliary2"}))  # Auxiliary1
     print(rs.find_inconsistency("Uranium-235", {"Auxiliary1", "Auxiliary2"}))  # None
 
-    print("------------------------- R5 -------------------------")
-    print(rs.simulate_reaction("Uranium-235", 20))  # ([('Krypton', 4.0), ('Bario', 3.0)], 258.4, 310.0)
+    # print("------------------------- R5 -------------------------")
+    # print(rs.simulate_reaction("Uranium-235", 20))  # ([('Krypton', 4.0), ('Bario', 3.0)], 258.4, 310.0)
 
 
 if __name__ == "__main__":

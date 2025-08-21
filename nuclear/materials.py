@@ -38,41 +38,40 @@ class Material(ABC):
         pass
 
 class Fuel(Material):
-    def __init__(self, name, energy, price): #tutto per grammo di materiale
+    def __init__(self,name,energy,price):
         self._name = name
         self._energy = energy
-        self._price= price
-        self._products = [] #lista di tuple
+        self._price = price
         self._auxiliary = None
+        self._products = []
 
     @property
-    def name(self) -> str:
+    def name(self):
         return self._name
-
     @property
-    def energy(self) -> float:
-        return self._energy
-
+    def energy(self):
+        return self._energy    
     @property
-    def info(self) -> str:
+    def info(self):
         return f"Price {self._price}"
-
+    
     @property
-    def auxiliary(self) -> Optional["Material"]:
+    def auxiliary(self):
         return self._auxiliary
-
-    def set_auxiliary(self, material: "Material") -> None:
+    
+    def set_auxiliary(self, material):
         self._auxiliary = material
+        
 
-    def add_product(self, product: "Material", quantity: float) -> None:
-        self._products.append((product, quantity))
+    def add_product(self, product, quantity):
+        self._products.append((product,quantity))
 
     @property
-    def products(self) -> List[Tuple["Material", float]]:
+    def products(self):
         return self._products
-
+    
 class Waste(Material):
-    def __init__(self, name, energy, disposal_cost):
+    def __init__(self,name,energy,disposal_cost):
         self._name = name
         self._energy = energy
         self._disposal_cost = disposal_cost
@@ -80,62 +79,57 @@ class Waste(Material):
         self._auxiliary = None
 
     @property
-    def name(self) -> str:
+    def name(self):
         return self._name
-
     @property
-    def energy(self) -> float:
+    def energy(self):
         return self._energy
-
-    @property
-    def info(self) -> str:
-        return f"Disposal {self._disposal_cost}"
-    
     @property
     def disposal_cost(self):
         return self._disposal_cost
-
-    @property
-    def auxiliary(self) -> Optional["Material"]:
-        return self._auxiliary
-
-    def set_auxiliary(self, material: "Material") -> None:
-        self._auxiliary = material
-
-    def add_product(self, product: "Material", quantity: float) -> None:
-        self._products.append((product, quantity)) 
-
-    @property
-    def products(self) -> List[Tuple["Material", float]]:
-        return self._products
     
+    @property
+    def info(self):
+        return f"Disposal {self._disposal_cost}"
+    
+     
+    @property
+    def auxiliary(self):
+        return self._auxiliary
+    
+    def set_auxiliary(self, material):
+        self._auxiliary = material
+    def add_product(self, product, quantity):
+        self._products.append((product,quantity))
+    @property
+    def products(self):
+        return self._products
 
 class Auxiliary(Material):
-    def __init__(self, name):
+    def __init__(self,name):
         self._name = name
 
     @property
-    def name(self) -> str:
+    def name(self):
         return self._name
-
     @property
-    def energy(self) -> float:
+    def energy(self):
         return 0
-
     @property
-    def info(self) -> str:
+    def info(self):
         return ""
+            
+     
+    @property
+    def auxiliary(self):
+        None
     
-    @property
-    def auxiliary(self) -> Optional["Material"]:
-        return None
-
-    def set_auxiliary(self, material: "Material") -> None:
+    def set_auxiliary(self, material):
         raise ReactorException
-
-    def add_product(self, product: "Material", quantity: float) -> None:
+    def add_product(self, product, quantity):
         raise ReactorException
-
     @property
-    def products(self) -> List[Tuple["Material", float]]:
+    def products(self):
         return []
+
+       
